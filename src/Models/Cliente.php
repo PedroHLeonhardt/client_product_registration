@@ -18,12 +18,13 @@ class Cliente
         return $this->id;
     }
 
-    public function setID(int $id)
+    public function setID(int $id): void
     {
         if ($id <= 0)
         {
-            throw new InvalidArgumentException("Este campo não pode conter numeros negativos nem estar vazio.");
+            throw new InvalidArgumentException("O ID deve ser um número inteiro positivo maior que zero.");
         }
+
         $this->id = $id; 
     }
 
@@ -32,13 +33,21 @@ class Cliente
         return $this->name;
     }
 
-    public function setName(string $name)
+    public function setName(string $name): void
     {   
         $name = trim($name);
 
         if ($name === "")
         {
-            throw new InvalidArgumentException("Este campo está vazio");
+            throw new InvalidArgumentException("O nome não pode estar vazio.");
+        }
+        elseif (strlen($name) < 3)
+        {
+            throw new InvalidArgumentException("O nome deve ter pelo menos 3 caracteres.");
+        }
+        elseif (strlen($name) > 100)
+        {
+            throw new InvalidArgumentException("O nome não pode ultrapassar 100 caracteres.");
         }
 
         $this->name = $name;
@@ -49,8 +58,21 @@ class Cliente
         return $this->email;
     }
 
-    public function setEmail(string $email)
-    {
+    public function setEmail(string $email): void
+    {   
+        if (empty($email))
+        {
+            throw new InvalidArgumentException("O e-mail não pode estar vazio.");
+        }
+        elseif (!filter_var($email, FILTER_VALIDATE_EMAIL))
+        {
+            throw new InvalidArgumentException("O e-mail informado não é válido.");
+        }
+        elseif (strlen($email) > 150)
+        {
+            throw new InvalidArgumentException("O e-mail não pode ultrapassar 150 caracteres.");
+        }
+
         $this->email = $email;
     }
 }
